@@ -52,7 +52,7 @@ int main() {
 
 	clock_t clockC_end = clock();
 
-	avg_time_c = (clockC_end - clockC_start) / (double)runs / CLOCKS_PER_SEC * 1000;
+	avg_time_c = (clockC_end - clockC_start) / (double) runs / CLOCKS_PER_SEC * 1000000;
 
 
 	// Run the ASM implementation and measure the time taken
@@ -65,7 +65,7 @@ int main() {
 
 	clock_t clockASM_end = clock();
 
-	avg_time_asm = (clockASM_end - clockASM_start) / (double) runs / CLOCKS_PER_SEC * 1000;
+	avg_time_asm = (clockASM_end - clockASM_start) / (double) runs / CLOCKS_PER_SEC * 1000000;
 
 	printf("Sanity Check for first %d elements of the arrays:\n", display);
 
@@ -73,8 +73,8 @@ int main() {
 		printf("Z_c[%d] = %f, Z_asm[%d] = %f\n", i, Z_c[i], i, Z_asm[i]);
 	}
 
-	printf("\nAverage time in C = %lf ms\n", avg_time_c);
-	printf("Average time in ASM = %lf ms\n", avg_time_asm);
+	printf("\nAverage time in C = %lf microseconds\n", avg_time_c);
+	printf("Average time in ASM = %lf microseconds\n", avg_time_asm);
 
 	// Full sanity check Z_c and Z_asm for equality
 
@@ -84,6 +84,8 @@ int main() {
 			break;
 		}
 	}
+
+	printf("\n");
 
 	if (sanity_check) {
 		printf("All elements are equal.\n");
