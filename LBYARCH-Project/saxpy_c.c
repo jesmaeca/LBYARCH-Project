@@ -1,9 +1,8 @@
 #include <stdio.h>
 
-extern int test_link(int x);
-
-int main() {
-    int result = test_link(5);
-    printf("15 = %d\n", result);
-    return 0;
+void saxpy_c(int n, float A, float X[], float Y[], float Z[]) {
+	for (int i = 0; i < n; i++) {
+		Z[i] = A * X[i] + Y[i];
+	}
 }
+
