@@ -7,6 +7,11 @@ global saxpy_asm
 ; Z = xmm0
 
 saxpy_asm:
+    ; Setup stack frame
+    PUSH rbp
+    MOV rbp, rsp
+    ADD rbp, 16
+
     MOV r10, [rbp + 32]             ; Store Z's starting address in r10
     XOR rdx, rdx                    ; Initialize index     
     
@@ -29,4 +34,5 @@ loop:
     JNE loop
     
 end:
+    POP rbp
     ret
