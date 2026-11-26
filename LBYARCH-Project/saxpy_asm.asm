@@ -1,7 +1,32 @@
 section .text
-global test_link
+global saxpy_asm
 
-test_link:
-    mov eax, ecx
-    add eax, 10
+; A = xmm1
+; X = xmm2
+; Y = xmm3
+; Z = xmm0
+
+saxpy_asm:
+    MOV r10, [rbp + 32]             ; Store Z's starting address in r10
+    XOR rdx, rdx                    ; Initialize index     
+    
+    ; Check for n = 0
+    CMP rcx, 0
+    JE end
+
+loop:
+    ; Store X and Y values
+    MOVSS xmm2, [r8 + rdx * 4]
+    MOVSS xmm3, [r9 + rdx * 4]
+    
+    ; Compute
+    MULSS xmm2, xmm1                ; A*X
+    VADDSS xmm0, xmm2, xmm3         ; A*X+Y
+    MOVSS [r10 + rdx * 4], xmm0     ; Z = A*X+Y
+    
+    INC rdx
+    CMP rdx, rcx
+    JNE loop
+    
+end:
     ret
