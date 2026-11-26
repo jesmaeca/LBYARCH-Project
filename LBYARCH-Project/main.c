@@ -8,8 +8,11 @@ extern void saxpy_c(int n, float A, float* X, float* Y, float* Z);
 int main() {
 	double avg_time_c = 0.0;
 	double avg_time_asm = 0.0;
+
 	int runs = 30;
 	int display = 10;
+	int sanity_check = 1;
+
 	int n;				// Array length
 	float A;			// Multiplier
 
@@ -77,9 +80,15 @@ int main() {
 
 	for (int i = 0; i < n; i++) {
 		if (Z_c[i] != Z_asm[i]) {
-			fprintf(stderr, "ERROR: Arrays Z_c and Z_asm are not equal\n");
-			return 1;
+			sanity_check = 0;
+			break;
 		}
+	}
+
+	if (sanity_check) {
+		printf("All elements are equal.\n");
+	} else {
+		printf("ERROR: Arrays Z_c and Z_asm are not equal\n");
 	}
 
 	// Release memory
