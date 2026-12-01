@@ -13,11 +13,11 @@ saxpy_asm:
     ADD rbp, 16
 
     MOV r10, [rbp + 32]             ; Store Z's starting address in r10
-    XOR rdx, rdx                    ; Initialize index     
+    XOR edx, edx                    ; Initialize index     
     
-    ; Check for n = 0
-    CMP rcx, 0
-    JE end
+    ; Check for n <= 0
+    CMP ecx, 0
+    JLE end
 
 loop:
     ; Store X and Y values
@@ -29,9 +29,9 @@ loop:
     VADDSS xmm0, xmm2, xmm3         ; A*X+Y
     MOVSS [r10 + rdx * 4], xmm0     ; Z = A*X+Y
     
-    INC rdx
-    CMP rdx, rcx
-    JNE loop
+    INC edx
+    CMP edx, ecx
+    JL loop
     
 end:
     POP rbp
