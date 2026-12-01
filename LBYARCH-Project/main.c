@@ -10,7 +10,6 @@ int main() {
 	double avg_time_asm = 0.0;
 
 	int runs = 30;
-	int display = 10;
 	int sanity_check = 1;
 
 	int n;				// Array length
@@ -21,6 +20,8 @@ int main() {
 
 	printf("A: ");
 	scanf_s("%f", &A);
+
+	int display = (n < 10 ? n : 10);
 
 	// Dynamically allocate memory for arrays X, Y, Z_c, and Z_asm
 
@@ -36,7 +37,7 @@ int main() {
 		return 1;
 	}
 
-	// Random float numbers for X[] and Y[] **
+	// Random float numbers for X[] and Y[]
 	for (int i = 0; i < n; i++) {
 		X[i] = (float)rand() / RAND_MAX;
 		Y[i] = (float)rand() / RAND_MAX;
@@ -67,7 +68,7 @@ int main() {
 
 	avg_time_asm = (clockASM_end - clockASM_start) / (double) runs / CLOCKS_PER_SEC * 1000000;
 
-	printf("Sanity Check for first %d elements of the arrays:\n", display);
+	printf("\nSanity Check for first %d elements of the arrays:\n\n", display);
 
 	for (int i = 0; i < display; i++) {
 		printf("Z_c[%d] = %f, Z_asm[%d] = %f\n", i, Z_c[i], i, Z_asm[i]);
