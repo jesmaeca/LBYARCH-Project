@@ -1,4 +1,6 @@
 # SAXPY: C and x86-64 Assembly Implementation
+*Developed by: Jessica Mae Dela Cruz,  Shielo Heart Lunario*
+
 
 ## Implementation Overview
 
@@ -51,21 +53,21 @@ The following screenshots show the execution times and correctness checks for ea
 
 ### Output for $2^{20}$
 
-![Output for 2^20](./LBYARCH-Project/screenshots/output_20.png)
+![Output for 2^20](./LBYARCH-Project/media/output_20.png)
 
 ### Output for $2^{24}$
 
-![Output for 2^24](./LBYARCH-Project/screenshots/output_24.png)
+![Output for 2^24](./LBYARCH-Project/media/output_24.png)
 
 ### Output for $2^{28}$
 
-![Output for 2^28](./LBYARCH-Project/screenshots/output_28.png)
+![Output for 2^28](./LBYARCH-Project/media/output_28.png)
 
 ---
 
 ## Video Demonstration
 
-<!-- Insert video link here -->
+![MP Demo](./LBYARCH-Project/media/MP_Demo_DelaCruz-Lunario.mp4)
 
 ---
 
